@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — zharz</title>
+
+  <!-- Orbitron for headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Inter for body -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #FF6B6B; /* accent warna cerah seperti yg diminta */
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071022 0%, #091426 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    /* NAV */
+    .nav{
+      position:fixed;
+      left:0;right:0;top:12px;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:10px 20px;
+      z-index:60;
+      gap:12px;
+    }
+    .brand{
+      display:flex;gap:12px;align-items:center;
+      background:linear-gradient(90deg, rgba(255,255,255,0.04), transparent);
+      padding:8px 12px;border-radius:999px;
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+    .brand h1{font-family: "Orbitron", sans-serif; font-weight:700; font-size:18px; margin:0}
+    .nav-links{
+      display:flex;gap:12px;align-items:center;
+      background:var(--glass); padding:8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .nav-links a{
+      text-decoration:none;color:var(--muted);font-weight:600;font-size:13px;padding:8px 12px;border-radius:999px;
+      transition:all .18s;
+    }
+    .nav-links a:hover{color:#fff;background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+
+    /* MOBILE */
+    .hamburger{display:none;border:0;background:transparent;color:var(--muted);font-size:20px}
+    @media(max-width:900px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+    }
+
+    /* MAIN LAYOUT */
+    .container{max-width:1100px;margin:120px auto 60px;padding:24px}
+    .grid{
+      display:grid;grid-template-columns: 1fr 360px;gap:28px;
+    }
+    @media(max-width:980px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* HERO CARD */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius); padding:22px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .hero{
+      display:flex;gap:18px;align-items:center;
+    }
+    .profile{
+      width:110px;height:110px;border-radius:18px;overflow:hidden;flex:0 0 110px;border:1px solid rgba(255,255,255,0.04);
+    }
+    .profile img{width:100%;height:100%;object-fit:cover}
+    .hero .intro h2{
+      margin:0;font-family:"Orbitron",sans-serif;font-size:24px;letter-spacing:0.6px;
+    }
+    .hero .intro p{margin:6px 0;color:var(--muted)}
+    .cta-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .btn{
+      padding:10px 14px;border-radius:12px;border:0;font-weight:600;cursor:pointer;
+      background:linear-gradient(90deg,var(--accent), #ff8a8a);
+      color:#02121a;box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .outline{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)
+    }
+
+    /* SKILLS */
+    .skills .skill{
+      display:flex;align-items:center;justify-content:space-between;margin:10px 0;
+    }
+    .bar{
+      height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;margin-left:8px;flex:1;margin-right:12px;
+    }
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent), #ff9a9a);border-radius:inherit;width:50%}
+
+    /* PROJECTS */
+    .projects-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px;
+    }
+    .project{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:12px;padding:12px;cursor:pointer;transition:transform .18s, box-shadow .18s;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .project:hover{transform:translateY(-6px);box-shadow: 0 10px 30px rgba(2,6,23,0.6)}
+    .project img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+
+    /* CONTACT */
+    .contact-form input, .contact-form textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-top:8px;
+    }
+    .contact-form textarea{min-height:110px;resize:vertical}
+
+    /* FOOTER */
+    footer{max-width:1100px;margin:40px auto;color:var(--muted);font-size:13px;padding:8px 24px}
+
+    /* Modal */
+    .modal{
+      position:fixed;inset:0;background:rgba(2,6,23,0.7);display:flex;align-items:center;justify-content:center;z-index:80;opacity:0;pointer-events:none;transition:all .18s;
+    }
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal-card{width:min(920px,95%);background:var(--card);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    .modal-card img{width:100%;height:360px;object-fit:cover;border-radius:8px}
+    .modal-close{position:absolute;top:20px;right:20px;background:transparent;border:0;color:var(--muted);font-size:20px}
+
+    /* small helpers */
+    .muted{color:var(--muted);font-size:13px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:12px;margin:6px 6px 0 0}
+
+    /* tiny animations */
+    .fade-up{transform:translateY(8px);opacity:0;transition:all .45s ease}
+    .fade-up.in{transform:none;opacity:1}
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="brand">
+      <div style="width:44px;height:44px;border-radius:10px;overflow:hidden">
+        <!-- Ganti gambar profil nanti -->
+        <img src="https://i.imgur.com/fOfl105.jpeg" alt="profile">
+      </div>
+      <div>
+        <h1>zharz</h1>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Jasa pembuatan website</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="hamburger" id="hamb"> <i class="fa fa-bars"></i> </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="grid">
+      <!-- LEFT COLUMN -->
+      <section>
+        <div class="card hero fade-up" id="heroCard">
+          <div style="display:flex;gap:18px;align-items:center">
+            <div class="profile">
+              <img src="https://i.imgur.com/y5ga60S.png" alt="profile">
+            </div>
+            <div class="intro">
+              <h2>Halo, Saya <span style="color:var(--accent)">zharz</span></h2>
+              <p class="muted">Jasa pembuatan website — Mengutamakan kejujuran dan kenyamanan customer</p>
+              <p style="margin-top:8px;color:var(--muted)">Saya menyediakan jasa pembuatan website yang rapi, responsif, dan mudah di-maintain. Hubungi saya melalui email atau WhatsApp untuk diskusi project.</p>
+
+              <div class="cta-row">
+                <button class="btn" onclick="downloadResume()">Github</button>
+                <button class="btn outline" onclick="copyEmail()">Salin Email</button>
+                <a class="btn outline" href="#projects" style="text-decoration:none;color:var(--muted)">Lihat Produk</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="card fade-up" style="margin-top:18px" id="about">
+          <h3 style="font-family:Orbitron, sans-serif;margin:0 0 8px 0">About</h3>
+          <p class="muted">Mengutamakan kejujuran dan kenyamanan customer. Fokus pada pembuatan website bisnis dan profil dengan tampilan modern, cepat, dan responsif di semua perangkat.</p>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="card fade-up" id="projects" style="margin-top:18px">
+          <h3 style="font-family:Orbitron, sans-serif;margin:0 0 8px 0">Produk</h3>
+
+          <div class="projects-grid" id="projectsGrid">
+            <!-- Project cards akan di-populate via JS -->
+          </div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="card fade-up" id="contact" style="margin-top:18px">
+          <h3 style="font-family:Orbitron, sans-serif;margin:0 0 8px 0">Contact</h3>
+          <p class="muted">Punya project? Let's talk — isi form atau hubungi langsung via WhatsApp/email.</p>
+
+          <form class="contact-form" onsubmit="handleContact(event)">
+            <input type="text" id="name" placeholder="Nama kamu" required>
+            <input type="email" id="email" placeholder="Email kamu" required>
+            <textarea id="message" placeholder="Tulis pesan singkat..." required></textarea>
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button class="btn" type="submit">Kirim Pesan</button>
+              <button class="btn outline" type="button" onclick="copyEmail()">Salin Email</button>
+            </div>
+            <div id="contactNote" style="margin-top:8px;font-size:13px;color:var(--muted)"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <aside>
+        <div class="card fade-up" id="profileCard">
+          <h3 style="font-family:Orbitron, sans-serif;margin:0 0 8px 0">Info Singkat</h3>
+          <div class="muted">Email: <span id="emailText">zhar200830@gmail.com</span></div>
+          <div class="muted">Telepon: <span id="phoneText">+62 856 7928 153</span></div>
+          <div class="muted" style="margin-top:8px">Lokasi: <strong>Tangerang, Rajeg</strong></div>
+
+          <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:12px 0;border-radius:2px">
+
+          <h4 style="font-family:Orbitron;margin:6px 0 8px 0">Skills</h4>
+          <div class="skills" id="skillsList">
+            <!-- will populate via JS -->
+          </div>
+
+          <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:12px 0;border-radius:2px">
+
+          <h4 style="font-family:Orbitron;margin:6px 0 8px 0">Social</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a id="githubLink" class="tag" href="https://github.com/zharhosting88" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a id="waLink" class="tag" href="https://wa.me/628567928153" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a id="siteLink" class="tag" href="https://zharhosting88.github.io/Jasa_pembuatan_website/MyBisnis" target="_blank"><i class="fa fa-globe"></i> Website</a>
+          </div>
+        </div>
+
+        <div class="card fade-up" style="margin-top:16px">
+          <h4 style="font-family:Orbitron;margin:0 0 8px 0">Education / Experience</h4>
+          <div class="muted" style="font-size:14px">
+            <strong>Belum ada pengalaman kerja</strong><br>
+            Saat ini fokus menyediakan jasa pembuatan website untuk usaha kecil dan personal.
+          </div>
+        </div>
+
+        <div class="card fade-up" style="margin-top:16px">
+          <h4 style="font-family:Orbitron;margin:0 0 8px 0">Testimonial</h4>
+          <div class="muted" style="font-size:14px">
+            <strong>Client 1</strong><br>
+            "Pekerjaan rapi, cepat, dan komunikasinya jelas — puas dengan hasilnya."
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+      <div class="muted">© <span id="year"></span> zharz — All rights reserved.</div>
+      <div class="muted">portfolio</div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal(event)"><i class="fa fa-times"></i></button>
+      <h3 id="modalTitle" style="font-family:Orbitron;margin-top:0"></h3>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <div style="flex:1">
+          <img id="modalImg" src="" alt="">
+        </div>
+        <div style="width:340px">
+          <p id="modalDesc" class="muted"></p>
+          <p><strong>Tech:</strong> <span id="modalTech" class="muted"></span></p>
+          <p><strong>Year:</strong> <span id="modalYear" class="muted"></span></p>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // small helpers
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav toggling (simple)
+  document.getElementById('hamb').addEventListener('click', function(){
+    const links = document.querySelector('.nav-links');
+    if(links.style.display === 'flex') links.style.display = '';
+    else links.style.display = 'flex';
+  });
+
+  // Fade-in on scroll (tiny)
+  const fades = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('in');
+    });
+  }, {threshold:0.12});
+  fades.forEach(n => obs.observe(n));
+
+  // Contact form handler (no backend) — fake send
+  function handleContact(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('message').value.trim();
+    document.getElementById('contactNote').textContent = 'Terima kasih ' + name + '! Pesanmu tersimpan di local (demo).';
+    // store locally so user can retrieve (demo)
+    const saved = JSON.parse(localStorage.getItem('messages') || '[]');
+    saved.push({name,email,msg,date:new Date().toISOString()});
+    localStorage.setItem('messages', JSON.stringify(saved));
+    e.target.reset();
+  }
+
+  // Copy email to clipboard
+  function copyEmail(){
+    const email = document.getElementById('emailText').textContent || 'email@domain.com';
+    navigator.clipboard.writeText(email).then(()=> {
+      toast('Email disalin: ' + email);
+    }).catch(()=> toast('Gagal menyalin email'));
+  }
+
+  // Download resume (open hosting site)
+  function downloadResume(){
+    const resume = SITE.resume || ''; // site resume points to github pages
+    if(resume){
+      window.open(resume, '_blank');
+    } else {
+      toast('Belum ada link hosting. Edit SITE.resume di bagian JS.');
+    }
+  }
+
+  // toast
+  function toast(msg){
+    const el = document.createElement('div');
+    el.textContent = msg;
+    el.style.position='fixed';el.style.left='50%';el.style.transform='translateX(-50%)';el.style.bottom='28px';
+    el.style.background='rgba(2,6,23,0.85)';el.style.color='#fff';el.style.padding='10px 14px';el.style.borderRadius='10px';
+    el.style.zIndex=9999;document.body.appendChild(el);
+    setTimeout(()=> el.style.opacity='0',2400);
+    setTimeout(()=> el.remove(),3000);
+  }
+
+  // Project modal controls
+  function openProjectModal({title,year,desc,tech,img,live='#',repo='#'}){
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent = desc;
+    document.getElementById('modalTech').textContent = tech;
+    document.getElementById('modalYear').textContent = year;
+    document.getElementById('modalImg').src = img;
+    document.getElementById('modalLive').href = live;
+    document.getElementById('modalRepo').href = repo;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal(e){
+    if(e) e.stopPropagation();
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  // SITE data (sudah diisi berdasarkan info lo)
+  const SITE = {
+    name: "zharz",
+    title: "Jasa pembuatan website",
+    email: "zhar200830@gmail.com",
+    phone: "+62 856 7928 153",
+    location: "Tangerang, Rajeg",
+    resume: "https://github.com/zharhosting88", // hosting website lo
+    social: { github:"https://github.com/zharhosting88", linkedin:"#", website:"https://zharhosting88.github.io/Jasa_pembuatan_website/MyBisnis"},
+    skills: [
+      {name:"HTML", val:100},
+      {name:"CSS", val:90},
+      {name:"JavaScript", val:89}
+    ],
+    projects: [
+      {
+        title:"Landing Page Bisnis",
+        year:"2025",
+        desc:"Template landing page untuk usaha (ganti gambar & konten sesuai kebutuhan).",
+        tech:"HTML, CSS, JavaScript",
+        img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop",
+        live:"#",
+        repo:"https://github.com/zharhosting88"
+      },
+      {
+        title:"Website Profil",
+        year:"2024",
+        desc:"Website profil usaha / personal yang responsif.",
+        tech:"HTML, CSS",
+        img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop",
+        live:"#",
+        repo:"https://github.com/zharhosting88"
+      },
+      {
+        title:"Toko Sederhana",
+        year:"2024",
+        desc:"Demo tampilan katalog produk sederhana (bisa dikembangkan).",
+        tech:"HTML, CSS, JS",
+        img:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop",
+        live:"#",
+        repo:"https://github.com/zharhosting88"
+      }
+    ]
+  };
+
+  // Populate site with SITE data
+  (function populate(){
+    document.querySelector('.brand h1').textContent = SITE.name;
+    document.querySelector('#heroCard h2').innerHTML = 'Halo, Saya <span style="color:var(--accent)">'+SITE.name+'</span>';
+    document.querySelector('#heroCard .muted').textContent = SITE.title;
+    document.getElementById('emailText').textContent = SITE.email;
+    document.getElementById('phoneText').textContent = SITE.phone;
+    // skills
+    const sk = document.getElementById('skillsList'); sk.innerHTML = '';
+    SITE.skills.forEach(s=>{
+      const div = document.createElement('div'); div.className='skill';
+      div.innerHTML = '<div>'+s.name+'</div><div style="display:flex;align-items:center"><div class="bar"><i style="width:'+s.val+'%"></i></div><div style="width:38px;text-align:right" class="muted">'+s.val+'%</div></div>';
+      sk.appendChild(div);
+    });
+    // projects
+    const pg = document.getElementById('projectsGrid'); pg.innerHTML = '';
+    SITE.projects.forEach(p=>{
+      const card = document.createElement('div'); card.className='project';
+      card.onclick = ()=> openProjectModal({...p});
+      card.innerHTML = '<img src="'+p.img+'" alt=""><h4 style="margin:6px 0 4px 0;font-family:Orbitron">'+p.title+'</h4><div class="muted">'+p.tech+'</div>';
+      pg.appendChild(card);
+    });
+    
+    document.getElementById('githubLink').href = SITE.social.github;
+    document.getElementById('waLink').href = "https://wa.me/628567928153";
+    document.getElementById('siteLink').href = SITE.social.website;
+  })();
+</script>
+
+</body>
+</html>
